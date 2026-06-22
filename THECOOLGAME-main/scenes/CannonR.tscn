@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cdpou4vtsdkws"]
+
+[ext_resource type="Script" uid="uid://cuave4yxdhfvg" path="res://scripts/CannonL.gd" id="1_ind8f"]
+[ext_resource type="Texture2D" uid="uid://dqkwnb3by1gjp" path="res://assets/New Piskel (2).png" id="2_6cl2e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pe62"]
+size = Vector2(32, 32)
+
+[node name="Cannon" type="StaticBody2D" unique_id=396607664]
+scale = Vector2(3, 3)
+script = ExtResource("1_ind8f")
+
+[node name="Timer" type="Timer" parent="." unique_id=1027506084]
+wait_time = 3.0
+autostart = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=646838323]
+texture_filter = 1
+texture = ExtResource("2_6cl2e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=156646165]
+shape = SubResource("RectangleShape2D_3pe62")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
